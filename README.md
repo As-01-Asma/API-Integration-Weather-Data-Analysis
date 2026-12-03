@@ -1,4 +1,21 @@
-# 🌦️ Open-Meteo Weather API – End-to-End ETL Pipeline
+
+# 🌦️ Open-Meteo Weather API – Weather Data Analysis
+
+### *API Integration, Data Processing, Data Validation & SQL Server Practice*
+
+## ⚡ Repository Quick Access
+
+| Resource | Description |
+|---|---|
+| [📓 API Integration Notebook](Weather_API_ETL_Pipeline_Basics.ipynb) | Open-Meteo API extraction and weather data processing |
+| [📓 SQL Server Notebook](Weather_API_ETL_Pipeline_SQL_Server%20%281%29.ipynb) | Python and SQL Server integration |
+| [📄 Project Report](Weather_ETL_Pipeline_Report.pdf) | Project overview and results |
+| [📄 Technical Design Document](Weather_ETL_Technical_Design_Document.pdf) | Technical workflow and design |
+| [📊 Weather Dataset](hyderabad_weather_data.csv) | Processed hourly weather dataset |
+| [🖼️ Project Architecture](weather-data-etl-pipeline.png.jpeg) | Weather data workflow diagram |
+| [📘 README](README.md) | Project documentation |
+
+---
 
 ## 📑 Table of Contents
 
@@ -6,43 +23,42 @@
 2. [Project Architecture](#project-architecture)
 3. [Project Objectives](#project-objectives)
 4. [Tools & Technologies](#tools-technologies)
-5. [ETL Workflow](#etl-workflow)
+5. [Project Workflow](#project-workflow)
    - [Extract – API Integration](#extract-api-integration)
    - [Transform – Data Processing](#transform-data-processing)
    - [Validate – Data Quality Checks](#validate-data-quality-checks)
    - [Export – Data Storage](#export-data-storage)
-   - [Load – SQL Server Integration](#load-sql-server-integration)
+   - [SQL Server Integration](#sql-server-integration)
 6. [Dataset Overview](#dataset-overview)
 7. [Source-to-Target Data Mapping](#source-to-target-data-mapping)
 8. [Key Results](#key-results)
-9. [Logging & Pipeline Monitoring](#logging-pipeline-monitoring)
-10. [Project Files](#project-files)
-11. [Future Enhancements](#future-enhancements)
-12. [Author](#author)
+9. [Project Files](#project-files)
+10. [Future Enhancements](#future-enhancements)
+11. [Author](#author)
 
 ---
 
 <a id="project-overview"></a>
 ## 📌 Project Overview
 
-This project demonstrates an end-to-end weather data ETL pipeline using Python and API integration.
+This project demonstrates practical experience with weather API integration, data processing, data quality validation, and SQL Server connectivity using Python.
 
-The pipeline extracts hourly weather forecast data from the Open-Meteo API, transforms the JSON response into a structured Pandas DataFrame, performs data quality checks, exports the processed data, and loads it into SQL Server.
+Hourly weather forecast data for Hyderabad was retrieved from the Open-Meteo API. The JSON response was converted into a structured Pandas DataFrame, inspected for data quality, exported into CSV format, and used for SQL Server integration practice.
 
-It follows the ETL process: **Extract → Transform → Validate → Load**.
+The exercise covers the following workflow:
+
+**API Extraction → Data Processing → Data Validation → Data Export → SQL Server Integration**
 
 ---
 
 <a id="project-architecture"></a>
 ## 🖼️ Project Architecture
 
-### Weather Data ETL Pipeline – From API to Database
+### Weather API Data Processing Workflow
 
-This architecture illustrates the complete workflow, from API data extraction and Python-based processing to database storage.
+The architecture illustrates the flow of weather data from API extraction through Python-based processing and database integration.
 
-![Weather Data ETL Pipeline](weather-data-etl-pipeline.png.jpeg)
-
-**Image filename:** `weather-data-etl-pipeline.png.jpeg`
+![Weather Data Architecture](weather-data-etl-pipeline.png.jpeg)
 
 ---
 
@@ -50,14 +66,14 @@ This architecture illustrates the complete workflow, from API data extraction an
 ## 🎯 Project Objectives
 
 - Retrieve hourly weather forecast data through API integration.
-- Implement automatic retries for failed API requests.
+- Understand API requests and JSON responses.
 - Convert JSON responses into structured datasets.
 - Process and transform data using Python and Pandas.
 - Inspect dataset structure, missing values, and duplicate records.
-- Implement logging and pipeline execution-time monitoring.
-- Export processed data into CSV and JSON formats.
-- Load weather data into SQL Server.
-- Verify the records stored in the database.
+- Perform basic data quality checks.
+- Export processed weather data into CSV format.
+- Understand Python-to-SQL Server connectivity.
+- Practice loading and verifying records in SQL Server.
 
 ---
 
@@ -71,13 +87,12 @@ This architecture illustrates the complete workflow, from API data extraction an
 - **Data Formats:** JSON, CSV
 - **Database:** Microsoft SQL Server
 - **Database Connectivity:** PyODBC, SQLAlchemy
-- **Logging & Monitoring:** Python Logging, Time
 - **Development Environment:** Jupyter Notebook (Anaconda)
 
 ---
 
-<a id="etl-workflow"></a>
-## 🔄 ETL Workflow
+<a id="project-workflow"></a>
+## 🔄 Project Workflow
 
 <a id="extract-api-integration"></a>
 ### 1. Extract – API Integration
@@ -86,21 +101,20 @@ This architecture illustrates the complete workflow, from API data extraction an
 - Retrieved hourly weather forecast data for Hyderabad, India.
 - Used latitude and longitude coordinates to specify the location.
 - Extracted temperature, relative humidity, wind speed, and precipitation data.
-- Configured automatic retries for unsuccessful API requests.
-- Used exception handling to manage API errors.
+- Practiced handling API responses and request errors.
 
 <a id="transform-data-processing"></a>
 ### 2. Transform – Data Processing
 
 - Converted the API JSON response into a Pandas DataFrame.
-- Structured the extracted information into rows and columns.
+- Organized the extracted information into rows and columns.
 - Converted the time column into datetime format.
-- Prepared the dataset for validation and database storage.
+- Prepared the dataset for validation and export.
 
 <a id="validate-data-quality-checks"></a>
 ### 3. Validate – Data Quality Checks
 
-Performed data quality checks using Pandas:
+Performed basic data quality checks using Pandas:
 
 - Inspected dataset columns and structure.
 - Checked the number of rows and columns.
@@ -112,25 +126,25 @@ Performed data quality checks using Pandas:
 <a id="export-data-storage"></a>
 ### 4. Export – Data Storage
 
-- Exported the original API response into JSON format.
+- Worked with the original API JSON response.
 - Exported the processed weather dataset into CSV format.
+- Stored the dataset for further analysis and database practice.
 
-<a id="load-sql-server-integration"></a>
-### 5. Load – SQL Server Integration
+<a id="sql-server-integration"></a>
+### 5. SQL Server Integration
 
-- Installed and configured PyODBC and SQLAlchemy.
-- Connected Python to Microsoft SQL Server.
-- Verified the connected database.
+- Practiced connecting Python to Microsoft SQL Server.
+- Used PyODBC and SQLAlchemy for database connectivity.
 - Created a SQLAlchemy database engine.
-- Loaded the processed weather dataset into the SQL Server table.
-- Verified the number of records stored in the database.
+- Worked with loading the processed weather dataset into SQL Server.
+- Practiced verifying the records stored in the database.
 
 ---
 
 <a id="dataset-overview"></a>
 ## 📊 Dataset Overview
 
-The project collected hourly weather forecast data for Hyderabad, India.
+The dataset contains hourly weather forecast information for Hyderabad, India.
 
 | Attribute | Details |
 |---|---|
@@ -169,36 +183,17 @@ The project collected hourly weather forecast data for Hyderabad, India.
 <a id="key-results"></a>
 ## 📈 Key Results
 
-The processed dataset contained:
+The processed weather dataset contained:
 
 - **24** hourly weather records.
 - **5** structured columns.
 - **0** missing values.
 - **0** duplicate records.
-- Successfully exported the original API response into JSON.
-- Successfully exported the processed dataset into CSV.
-- Successfully loaded the weather records into SQL Server.
-- Verified the database record count.
-
----
-
-<a id="logging-pipeline-monitoring"></a>
-## 📋 Logging & Pipeline Monitoring
-
-Implemented Python logging to track the pipeline execution.
-
-The logging and monitoring process includes:
-
-- Pipeline execution status.
-- API data extraction status.
-- Data validation status.
-- Data transformation status.
-- CSV and JSON export status.
-- Database loading status.
-- Total records processed.
-- Total pipeline execution time.
-
-A log file named `weather_pipeline.log` is generated to record pipeline activities.
+- Retrieved weather data through API integration.
+- Converted JSON data into a structured Pandas DataFrame.
+- Exported the processed dataset into CSV format.
+- Practiced Python-to-SQL Server integration.
+- Verified the records stored in the database.
 
 ---
 
@@ -207,12 +202,13 @@ A log file named `weather_pipeline.log` is generated to record pipeline activiti
 
 | File | Description |
 |---|---|
-| Hyderabad_Weather_API_Data_Pipeline.ipynb | Complete Python ETL implementation |
-| api_response.json | Original API response |
-| hyderabad_weather_data.csv | Processed weather dataset |
-| weather_pipeline.log | Pipeline execution logs |
-| weather-data-etl-pipeline.png.jpeg | Project architecture visual |
-| README.md | Project documentation |
+| `Weather_API_ETL_Pipeline_Basics.ipynb` | API integration and weather data processing |
+| `Weather_API_ETL_Pipeline_SQL_Server (1).ipynb` | SQL Server connectivity and database practice |
+| `Weather_ETL_Pipeline_Report.pdf` | Project report |
+| `Weather_ETL_Technical_Design_Document.pdf` | Technical design documentation |
+| `hyderabad_weather_data.csv` | Processed hourly weather dataset |
+| `weather-data-etl-pipeline.png.jpeg` | Project architecture diagram |
+| `README.md` | Project documentation |
 
 ---
 
@@ -222,8 +218,9 @@ A log file named `weather_pipeline.log` is generated to record pipeline activiti
 - Automate scheduled API data extraction.
 - Extend data collection to multiple locations.
 - Integrate additional weather APIs.
+- Store larger historical weather datasets.
 - Develop interactive Power BI dashboards.
-- Perform weather trend analysis.
+- Perform weather trend and pattern analysis.
 
 ---
 
@@ -232,9 +229,9 @@ A log file named `weather_pipeline.log` is generated to record pipeline activiti
 
 **Shaik Asmatha**
 
-Aspiring Data Engineer | Data Science Graduate
+Aspiring Data Analyst | Data Science Graduate
 
-- **GitHub:** https://github.com/As-01-Asma
-- **Portfolio:** https://celadon-tartufo-fc56fc.netlify.app
+- **GitHub:** [As-01-Asma](https://github.com/As-01-Asma)
+- **Portfolio:** [My Portfolio](https://celadon-tartufo-fc56fc.netlify.app)
 
 ---
